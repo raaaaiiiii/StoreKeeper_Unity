@@ -82,10 +82,10 @@ public class PlayerMove : MonoBehaviour
         {
             animator.SetBool("isRunning", false);
         }
-        if (Input.GetKeyDown(KeyCode.F5))
+        /*if (Input.GetKeyDown(KeyCode.F5))
         {
             CameramodeChange();
-        }
+        }*/
 
         RotationX = transform.localEulerAngles.y + Input.GetAxis("Mouse X") * MousemovepowerX;
 

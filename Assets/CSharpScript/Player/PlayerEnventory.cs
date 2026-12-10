@@ -46,7 +46,7 @@ public class PlayerEnventory : MonoBehaviour
             //Vector3 force = transform.forward * throwpower + transform.up * throwpower/2;
             rb.AddForce(item.transform.forward*throwpower, ForceMode.Impulse);
             rb.AddForce(item.transform.up*throwpower/2f,ForceMode.Impulse);
-            item.layer=0;
+            item.layer=LayerMask.GetMask("block,box");
             item = null;
             
         }

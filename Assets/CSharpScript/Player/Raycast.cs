@@ -33,7 +33,7 @@ public class Raycast : MonoBehaviour
         }
         else if (Physics.Raycast(playerMove.nowcamera.transform.position, playerMove.nowcamera.transform.forward, out RaycastHit hit, Raycastlength))
         {
-            if (hit.transform.tag == "block" && Input.GetMouseButtonUp(1) && playerEnventory.item == null)//ブロックをとる
+            if (hit.transform.tag == "block" && Input.GetMouseButtonUp(0) && playerEnventory.item == null)//ブロックをとる
             {
                 ItemBlock itemBlock = hit.collider.GetComponent<ItemBlock>();
 
@@ -46,7 +46,7 @@ public class Raycast : MonoBehaviour
                     itemBlock.holdingobject = null;
                     itemBlock.isholding = false;
                     //Debug.Log(playerEnventory.item.layer);
-                    playerEnventory.item.layer = 2;
+                    playerEnventory.item.layer = LayerMask.GetMask("Ignore Raycast");
                 }
                 else
                 {
@@ -54,7 +54,7 @@ public class Raycast : MonoBehaviour
                     itemBlock.holdingobject = null;
                     itemBlock.isholding = false;
                     //Debug.Log(playerEnventory.item.layer);
-                    playerEnventory.item.layer = 2;
+                    playerEnventory.item.layer = LayerMask.GetMask("Ignore Raycast");
                 }
 
             }

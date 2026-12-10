@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -3003251751227576171}
   - component: {fileID: -7015270491930078139}
   - component: {fileID: 2747165657810021523}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: unity block 1
   m_TagString: block
   m_Icon: {fileID: 0}
@@ -142,6 +142,7 @@ MonoBehaviour:
   holdpoint: {fileID: 0}
   holditem: {fileID: 0}
   scale: 0
+  itemBlock: {fileID: 0}
 --- !u!54 &2747165657810021523
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -180,7 +181,7 @@ GameObject:
   - component: {fileID: 4994276896035488335}
   - component: {fileID: 616058821920878456}
   - component: {fileID: 3874923129766343235}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
