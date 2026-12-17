@@ -12,10 +12,11 @@ public class Raycast : MonoBehaviour
     public GameObject machineobject;
     public GameObject lookpoint;
     public Gridmanager gridmanager;
-    public bool nowmoveing;
+    public bool nowmoving;
     private bool leftcheckcoroutine = false;
     public GameObject movemachine;
     public Machine machinescript;
+    public Gridview gridview;
     void Start()
     {
 
@@ -24,11 +25,11 @@ public class Raycast : MonoBehaviour
     void Update()
     {
         Debug.DrawRay(playerMove.nowcamera.transform.position, playerMove.nowcamera.transform.forward * Raycastlength, Color.red);
-        if (nowmoveing)
+        if (nowmoving)
         {
             if (!leftcheckcoroutine)
             {
-                StartCoroutine(leftclickchecker(movemachine.transform.GetComponent<Machine>()));
+                StartCoroutine(leftclickchecker(machinescript,gridview));
             }
         }
         else if (Physics.Raycast(playerMove.nowcamera.transform.position, playerMove.nowcamera.transform.forward, out RaycastHit hit, Raycastlength))
@@ -76,20 +77,15 @@ public class Raycast : MonoBehaviour
                 iscoroutine = true;
                 StartCoroutine(itemsupply(hit.transform.gameObject));
             }
-            else if (hit.transform.tag == "Machine" && Input.GetMouseButton(2) && !nowmoveing)
+            else if (hit.transform.tag == "Machine" && Input.GetMouseButton(2) && !nowmoving)//machinecopy
             {
-                nowmoveing = true;
+                nowmoving = true;
                 machineobject = hit.transform.gameObject;
                 movemachine = Instantiate(machineobject);
-                machinescript = movemachine.transform.GetComponent<Machine>();
+                machinescript = movemachine.GetComponent<Machine>();
                 machinescript.nowmoveing = true;
                 machinescript.lookpoint = lookpoint;
                 machinescript.gridmanager = gridmanager;
-                /*Collider machinecollider = movemachine.gameObject.GetComponent<Collider>();
-                Collider inputcollider=machinescript.input.gameObject.GetComponent<Collider>();
-                Collider outputcollider=machinescript.output.gameObject.GetComponent<Collider>();
-                machinecollider.enabled = false;
-                inputcollider*/
             }
 
         }
@@ -110,16 +106,17 @@ public class Raycast : MonoBehaviour
         yield return null;
         iscoroutine = false;
     }
-    IEnumerator leftclickchecker(Machine machine)
+    IEnumerator leftclickchecker(Machine machine,Gridview gridview)
     {
         leftcheckcoroutine = true;
+        gridview.GridActive(true);
         yield return new WaitWhile(() => Input.GetMouseButton(0));
         //machine.setting();
         machinescript.colliderchenge(false);
         yield return new WaitUntil(() => Input.GetMouseButtonDown(0));
-        Debug.Log(Input.GetMouseButton(0));
+        gridview.GridActive(false);
         machinescript.colliderchenge(true);
-        nowmoveing = false;
+        nowmoving = false;
         machine.nowmoveing = false;
         machine = null;
         movemachine = null;

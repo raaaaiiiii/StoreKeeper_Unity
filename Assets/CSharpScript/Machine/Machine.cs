@@ -67,7 +67,6 @@ public class Machine : MonoBehaviour
     }*/
     public void colliderchenge(bool chenge)
     {
-        Debug.Log(colliderlist.Count);
         for (int i = 0; i < colliderlist.Count; i++)
         {
             Debug.Log(i);
